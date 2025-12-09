@@ -1,0 +1,21 @@
+Use this prompt alongside public/claim-calculator.js in Perplexity App Builder so the script can run without errors:
+
+---
+You are building a standalone construction payment schedule calculator page. Load the entire JavaScript from public/claim-calculator.js after all HTML elements are on the page. The page must include these IDs/classes because the script binds to them on DOMContentLoaded:
+- Navigation buttons: elements with class .nav-btn and data-page attributes for dashboard, variations, claims, settings, etc.
+- Page containers: elements with ids dashboard, variations, claims, settings, scheduleContent, claimResults, claimDetails, submittedClaims.
+- Month selection: a <select id="monthSelector"> with options for the listed months.
+- Progress controls: plannedSlider/plannedInput, actualSlider/actualInput, plannedPercentage, actualPercentage, plannedProgressBar, actualProgressBar.
+- Charts: canvas#donutChart and canvas#cashflowChart, plus a global Chart object (load Chart.js before this script).
+- Claims buttons: calculateClaimBtn, currentClaimValue, calculateClaimNow() wired via onclick for the claims page.
+- Schedule toggle: button#toggleAllMonths.
+- Modal elements: confirmModal, modalTitle, modalMessage, modalCancel, modalConfirm.
+- Variation form: addVariationBtn, variationDescription, variationAmount, and container variationsList.
+- Settings buttons wired to global exportBackup() and clearAllData().
+
+Include dependencies before the script:
+- Chart.js exposed as window.Chart for the charts.
+- jsPDF exposed as window.jspdf.jsPDF for PDF exports.
+
+The script stores progress and claim data in memory (window.app.state); there is no server. To test quickly, call addSampleData() from the console or allow the built-in 2-second auto-load on the dashboard hash (#dashboard). Ensure CSS variables used in the template (e.g., --color-primary, --color-bg-1) exist in your page theme, or replace them with your own styles.
+---
